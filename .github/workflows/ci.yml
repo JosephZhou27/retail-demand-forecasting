@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]       # after a merge into main
+  pull_request:            # on every PR
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1          # get the code
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+      - name: Install dependencies
+        run: uv sync --locked                  # fail if uv.lock doesn't match pyproject.toml
+      - name: Lint
+        run: uv run ruff check
+      - name: Check formatting
+        run: uv run ruff format --check        # check only; never rewrites files in CI
+      - name: Type check
+        run: uv run mypy
+      - name: Test
+        run: uv run pytest

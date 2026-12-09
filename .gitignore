@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Data: never in Git (competition rules forbid sharing it, and it is 300+ MB)
+data/
+
+# Notebook checkpoints and macOS junk
+.ipynb_checkpoints/
+.DS_Store
+
+# Secrets
+.env
+kaggle.json
+access_token

@@ -1,0 +1,41 @@
+[project]
+name = "retail-demand-forecasting"          # distribution name (dashes)
+version = "0.1.0"
+description = "14-day demand forecasts for fresh products in 7 Rohlik warehouses"
+readme = "README.md"
+authors = [{ name = "Joseph Zhou" }]
+requires-python = ">=3.12"
+dependencies = [                             # what the code needs at run time
+    "duckdb>=2.0.1",                         # SQL on the CSV/parquet files
+    "numpy>=2.5",
+    "pandas>=3.1",
+]
+
+[dependency-groups]
+dev = [                                      # only for development; not installed in production
+    "ipykernel>=7.4",                        # lets the lesson notebooks use this .venv as kernel
+    "mypy>=2.4",                             # type checker
+    "pre-commit>=4.7",                       # runs checks before every commit
+    "pytest>=9.2",                           # tests
+    "ruff>=0.17.6",                          # linter + formatter
+]
+
+[build-system]                               # how to turn src/ into an installable package
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/W style errors, F pyflakes (unused names, undefined names), I import order,
+# B likely bugs, UP newer syntax, SIM simplifications, RUF ruff's own rules
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+files = ["src"]                              # type-check the package
+strict = true                                # every function needs type hints
+
+[tool.pytest]
+testpaths = ["tests"]
+addopts = ["-ra"]                            # summarise skipped/failed tests at the end
