@@ -34,3 +34,13 @@ discounts and stock availability. The data is not included in this repo; see "Ho
 
 - Sales units are not documented and are mostly non-integer.
 - No waste or stock-on-hand data; waste cost is simulated with assumed costs.
+
+
+## How to run
+
+```bash
+uv sync                                     # install the locked environment
+uvx --with six kaggle auth login            # once
+uvx --with six kaggle competitions download rohlik-sales-forecasting-challenge-v2 -p data/raw --unzip
+uv run pytest
+```
