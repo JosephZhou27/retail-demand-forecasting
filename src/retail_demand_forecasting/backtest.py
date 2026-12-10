@@ -4,6 +4,7 @@ import datetime as dt
 from collections.abc import Callable, Sequence
 
 import duckdb
+import numpy as np
 import pandas as pd
 
 from retail_demand_forecasting.features import build_features
@@ -55,6 +56,20 @@ BASELINES: dict[str, Forecaster] = {
     "same_weekday_mean": same_weekday_mean,
     "category_mean": category_mean,
 }
+
+
+GROWTH_EDGES = (0.8, 1.0, 1.25, 1.5)
+GROWTH_LABELS = ("<0.8", "0.8-1.0", "1.0-1.25", "1.25-1.5", ">=1.5")
+
+
+def growth_bucket(rows: pd.DataFrame) -> pd.Series:
+    """Each row's series growth as of the origin: 28-day in-stock mean / 364-day in-stock mean,
+    cut at GROWTH_EDGES (each bucket includes its lower edge); "unknown" when the ratio can't be
+    computed. Group evaluate() by it to check whether growing series are under-forecast."""
+    ratio = (rows["mean_28_in_stock"] / rows["mean_364_in_stock"]).astype("float64")  # x/0 -> inf
+    position = np.digitize(ratio, GROWTH_EDGES)  # 0 below 0.8 ... 4 at 1.5 and above (inf too)
+    labels = pd.Series(np.array(GROWTH_LABELS)[position], index=rows.index)
+    return labels.where(ratio.notna(), "unknown")  # 0/0 or a missing mean -> unknown
 
 
 def evaluate(
