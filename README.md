@@ -28,7 +28,7 @@ discounts and stock availability. The data is not included in this repo; see "Ho
 - Missing days (19.2% of each series' lifetime) mostly follow a sell-out; they are treated as missing, not zero.
 - Only information known at the forecast origin is used. Prices, discounts, the listing plan and holidays
   are planned ahead. `total_orders` is in the test file but is not known in advance in reality,
-  so only past values are used.
+  so the production model uses only past values; a competition mode that uses the supplied values is reported separately for comparison with the leaderboard.
 
 ## Limitations
 
