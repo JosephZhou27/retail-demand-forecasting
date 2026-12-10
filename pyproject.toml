@@ -7,6 +7,7 @@ authors = [{ name = "Joseph Zhou" }]
 requires-python = ">=3.12"
 dependencies = [                             # what the code needs at run time
     "duckdb>=2.0.1",                         # SQL on the CSV/parquet files
+    "lightgbm>=4.7.0",
     "numpy>=2.5",
     "pandas>=3.1",
 ]
@@ -15,6 +16,7 @@ dependencies = [                             # what the code needs at run time
 dev = [                                      # only for development; not installed in production
     "ipykernel>=7.4",                        # lets the lesson notebooks use this .venv as kernel
     "mypy>=2.4",                             # type checker
+    "pandas-stubs>=3.1.2.261202",
     "pre-commit>=4.7",                       # runs checks before every commit
     "pytest>=9.2",                           # tests
     "ruff>=0.17.6",                          # linter + formatter
