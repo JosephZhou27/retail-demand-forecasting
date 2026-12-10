@@ -5,6 +5,15 @@ from importlib.resources import files
 
 import duckdb
 
+CATEGORICAL_FEATURES = (  # product and warehouse identity; LightGBM splits on groups of values
+    "warehouse",
+    "category_l1",
+    "category_l2",
+    "category_l3",
+    "category_l4",
+    "common_name",
+    "name",
+)
 PAST_FEATURES = (  # computed only from rows dated on or before the origin
     "mean_7_in_stock",
     "mean_28_in_stock",
@@ -14,6 +23,10 @@ PAST_FEATURES = (  # computed only from rows dated on or before the origin
     "sales_same_weekday",
     "mean_same_weekday_4",
     "orders_mean_7",
+    "mean_14",
+    "order_share_28",
+    "mean_91_in_stock",
+    "mean_364_in_stock",
 )
 KNOWN_AHEAD_FEATURES = (  # planned in advance, taken from the target day
     "weekday",
@@ -21,9 +34,26 @@ KNOWN_AHEAD_FEATURES = (  # planned in advance, taken from the target day
     "shops_closed",
     "school_holidays",
     "winter_school_holidays",
+    "holiday_tomorrow",
+    "holiday_yesterday",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "days_since_2020",
     "price",
     "discount",
     "relative_price",
+    "price_vs_364",
+    *(f"type_{k}_discount" for k in range(7)),
+    "max_discount_0_5",
+    "name_products",
+    "name_discount_mean",
+    "price_vs_l3",
+)
+COMPETITION_FEATURES = (  # built from the target day's total_orders: Kaggle gives them, reality not
+    "orders_target",
+    "orders_ratio",
+    "share_x_orders",
+    "same_weekday_x_ratio",
 )
 LABELS = ("target_sales", "target_availability")  # never use as model inputs
 
