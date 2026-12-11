@@ -20,3 +20,7 @@ data/
 .env
 kaggle.json
 access_token
+
+# MLflow: runs and models stay local (at work they live on the shared tracking server)
+mlflow.db
+mlruns/
