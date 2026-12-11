@@ -7,6 +7,7 @@ import pytest
 from retail_demand_forecasting.backtest import (
     category_mean,
     evaluate,
+    growth_bucket,
     rolling_origins,
     same_weekday_mean,
     seasonal_naive,
@@ -57,3 +58,23 @@ def test_evaluate_overall_and_by_group() -> None:
     by_cat = evaluate(rows, pred, by="category_l3")
     assert by_cat.loc["Cheese", "wmae"] == 0
     assert by_cat.loc["Milk", "rows"] == 3
+
+
+def test_growth_bucket_edges_and_missing() -> None:
+    rows = pd.DataFrame(
+        {
+            "mean_28_in_stock": [5.0, 8.0, 10.0, 13.0, 15.0, 4.0, 0.0, np.nan],
+            "mean_364_in_stock": [10.0, 10.0, 10.0, 10.0, 10.0, 0.0, 0.0, 10.0],
+        }
+    )
+    # ratios 0.5, 0.8, 1.0, 1.3, 1.5, 4/0 = inf, 0/0 = NaN, missing
+    assert growth_bucket(rows).tolist() == [
+        "<0.8",
+        "0.8-1.0",
+        "1.0-1.25",
+        "1.25-1.5",
+        ">=1.5",
+        ">=1.5",
+        "unknown",
+        "unknown",
+    ]
