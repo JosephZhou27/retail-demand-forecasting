@@ -8,6 +8,7 @@ requires-python = ">=3.12"
 dependencies = [                             # what the code needs at run time
     "duckdb>=2.0.1",                         # SQL on the CSV/parquet files
     "lightgbm>=4.7.0",
+    "mlflow>=3.18.1",
     "numpy>=2.5",
     "pandas>=3.1",
 ]
