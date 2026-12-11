@@ -7,14 +7,20 @@ authors = [{ name = "Joseph Zhou" }]
 requires-python = ">=3.12"
 dependencies = [                             # what the code needs at run time
     "duckdb>=2.0.1",                         # SQL on the CSV/parquet files
+    "fastapi>=0.167.0",
     "lightgbm>=4.7.0",
     "mlflow>=3.18.1",
     "numpy>=2.5",
     "pandas>=3.1",
+    "uvicorn>=0.56.0",
 ]
+
+[project.scripts]                            # terminal commands installed into .venv/bin
+forecast = "retail_demand_forecasting.batch:main"   # `uv run forecast` calls batch.main()
 
 [dependency-groups]
 dev = [                                      # only for development; not installed in production
+    "httpx>=0.29.0",
     "ipykernel>=7.4",                        # lets the lesson notebooks use this .venv as kernel
     "mypy>=2.4",                             # type checker
     "pandas-stubs>=3.1.2.261202",
